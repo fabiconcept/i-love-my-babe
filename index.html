@@ -223,12 +223,16 @@ document.documentElement.classList?.toggle('pride',flag==='pride');
 const q=x=>document.querySelector(x);q('#s3 h1 em').textContent=head;q('#s3 h1+p').textContent=note;q('#s1 .kicker').textContent=kick;
 ENV.gifts=flag==='bday'?['Hot chocolate date, my treat','Unlimited cuddles, no expiry','First slice of cake is yours']:['A date of your choosing','Unlimited cuddles, no expiry','Last bite of my food is yours']}
 function update(){
-const now=new Date(),d=pick.date?new Date(pick.date+'T12:00'):now;occasion(d);const time=pick.time||timeOf(now.getHours()),season=pick.season||SEASONS[Math.floor((d.getMonth()+10)%12/3)];
+const now=new Date(),d=pick.date?new Date(pick.date+'T12:00'):now;occasion(d);const time=pick.time||timeOf(now.getHours()),m=d.getMonth(),ng=Intl.DateTimeFormat().resolvedOptions().timeZone==='Africa/Lagos';
+const local={harmattan:'autumn',rainy:'spring',dry:'summer'};
+const climate=pick.season||(ng?(m===11||m<2?'harmattan':m>2&&m<10?'rainy':'dry'):SEASONS[Math.floor((m+10)%12/3)]);
+const season=local[climate]||climate;
 const n=Math.abs(Math.sin(d.getFullYear()*372+d.getMonth()*31+d.getDate()+TIMES.indexOf(time)*7.3)*43758.5)%1;
-let weather=pick.weather||WX[season][Math.floor(n*4)];
+const list={harmattan:['fog','fog','clear','breeze'],rainy:['rain','rain','storm','clear'],dry:['clear','clear','breeze','rain']}[climate]||WX[season];
+let weather=pick.weather||list[Math.floor(n*4)];
 if(!pick.weather&&time==='early morning'&&n>.6)weather='fog';
 if(weather==='snow'&&season!=='winter')weather='rain';
-Object.assign(ENV,{time,season,weather,snow:weather==='snow',dark:/evening|night/.test(time)});
+Object.assign(ENV,{time,season,climate,weather,date:d.toDateString(),snow:weather==='snow',dark:/evening|night/.test(time)});
 const sky=SKY[time],grey=/rain|storm|fog/.test(weather);
 root.dataset.theme=ENV.dark?'dark':'light';
 root.style.setProperty('--a',grey&&!ENV.dark?'#e9e6ee':sky[0]);root.style.setProperty('--b',grey&&!ENV.dark?'#a7b0c4':sky[1]);
@@ -236,10 +240,32 @@ const hello={'early morning':'early early delivery',morning:'good morning delive
 const trek={spring:'through the blossoms',summer:'under the hot sun',autumn:'through the falling leaves',winter:'through the cold'};
 const day=d.toLocaleDateString('en-GB',{weekday:'long'});
 const when={'early morning':`early this ${day} morning`,morning:`this ${day} morning`,noon:`this ${day} at noon`,afternoon:`this ${day} afternoon`,evening:`this ${day} evening`,night:`this ${day} night`,midnight:`at midnight this ${day}`}[time];
-const way={snow:'through the snow',rain:'through the rain',storm:'through the storm',fog:'through the fog',breeze:'through the breeze',clear:ENV.dark?'under a clear night sky':'under clear skies'}[weather];
+const way={snow:'through the snow',rain:'through the rain',storm:'through the storm',fog:climate==='harmattan'?'through the harmattan haze':'through the fog',breeze:'through the breeze',clear:ENV.dark?'under a clear night sky':'under clear skies'}[weather];
 document.querySelector('#s1 h1+p').textContent=`One fluffy courier trekked ${way} ${when} with ${ENV.occ.flag==='bday'?'your birthday surprise':ENV.quiet?'a quiet note':'a little surprise for you'}.`}
 document.addEventListener?.('visibilitychange',()=>{if(!document.hidden)update()});
 update();setInterval(update,60000);
+const OPT={time:TIMES,season:['harmattan','rainy','dry',...SEASONS],weather:['clear','breeze','rain','storm','fog','snow']};
+const status=()=>{console.table({date:ENV.date,time:ENV.time,season:ENV.climate,weather:ENV.weather,occasion:ENV.occ.kick})};
+const set=(key,v)=>{if(v&&v!=='auto'&&!OPT[key].includes(v))return console.warn(`Try one of: ${OPT[key].join(', ')}, auto`);pick[key]=v==='auto'?'':v||'';update();status()};
+const help=()=>{console.log(`%cPrincess page controls%c
+app.time('night')         ${TIMES.join(' | ')}
+app.season('winter')      ${OPT.season.join(' | ')}
+app.weather('snow')       ${OPT.weather.join(' | ')}  (snow needs winter: it is switched for you)
+app.date('2026-12-17')    preview any day, e.g. her birthday
+app.sound(false)          true or false
+app.panel(true)           show or hide the on-screen controls
+app.status()              what is showing now
+app.auto()                back to the real date and time
+
+Type help to see this again.`,'font:700 16px sans-serif;color:#c0124b','font:13px monospace')};
+window.app={time:v=>set('time',v),season:v=>set('season',v),
+weather:v=>{if(v==='snow')pick.season='winter';set('weather',v)},
+date:v=>{if(v&&v!=='auto'&&isNaN(new Date(v+'T12:00')))return console.warn("Use app.date('YYYY-MM-DD')");pick.date=v==='auto'?'':v||'';update();status()},
+sound:on=>{const b=document.getElementById('hush');if(b&&(b.textContent==='sound on')!==!!on)b.click()},
+panel:on=>{document.documentElement.classList.toggle('preview',on!==false)},
+status,auto:()=>{for(const k in pick)pick[k]='';update();status()},get help(){help()}};
+Object.defineProperty(window,'help',{configurable:true,get(){help()}});
+console.log('%cType help for the page controls','color:#c0124b;font-weight:700');
 const box=document.createElement('details');box.id='sky-pick';box.innerHTML='<summary>change the sky</summary>';
 for(const[key,list]of[['time',TIMES],['season',SEASONS],['weather',['clear','breeze','rain','storm','fog','snow']]]){
 const s=document.createElement('select');s.setAttribute('aria-label',key);s.add(new Option('auto '+key,''));list.forEach(v=>s.add(new Option(v,v)));
