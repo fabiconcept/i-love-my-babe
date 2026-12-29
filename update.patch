@@ -1,0 +1,236 @@
+diff --git a/index.html b/index.html
+index 51c0c9c..05e7a20 100644
+--- a/index.html
++++ b/index.html
+@@ -3,8 +3,28 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+-<title>For Princess, with love</title>
+-<meta name="claude:search" content="A playful winter birthday proposal page in pink and cherry with a hand-drawn 3D wireframe cat you can spin and bend. A runaway No button talks in Nigerian slang while the Yes button grows, then birthday treats flip open.">
++<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐱%3C/text%3E%3C/svg%3E">
++<title>A Little Surprise for Princess | From Zayn</title>
++<meta name="description" content="An interactive love letter with a hand-drawn cat, living weather, seasonal scenery and a few sweet surprises. Made for her, from Zayn.">
++<meta name="robots" content="index, follow, max-image-preview:large">
++<link rel="canonical" href="https://fabiconcept.github.io/i-love-my-babe/">
++<meta name="theme-color" content="#c0124b">
++<meta property="og:type" content="website">
++<meta property="og:site_name" content="For Princess">
++<meta property="og:title" content="A Little Surprise for Princess | From Zayn">
++<meta property="og:description" content="An interactive love letter with a hand-drawn cat, living weather, seasonal scenery and a few sweet surprises. Made for her, from Zayn.">
++<meta property="og:url" content="https://fabiconcept.github.io/i-love-my-babe/">
++<meta property="og:locale" content="en_NG">
++<meta property="og:image" content="https://fabiconcept.github.io/i-love-my-babe/og-image.jpg">
++<meta property="og:image:width" content="1200">
++<meta property="og:image:height" content="630">
++<meta property="og:image:alt" content="A sketched cat holding a camera beside the words A little surprise for Princess, From Zayn">
++<meta name="twitter:card" content="summary_large_image">
++<meta name="twitter:title" content="A Little Surprise for Princess | From Zayn">
++<meta name="twitter:description" content="An interactive love letter with a hand-drawn cat, living weather, seasonal scenery and a few sweet surprises. Made for her, from Zayn.">
++<meta name="twitter:image" content="https://fabiconcept.github.io/i-love-my-babe/og-image.jpg">
++<meta name="twitter:image:alt" content="A sketched cat holding a camera beside the words A little surprise for Princess, From Zayn">
++<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "A Little Surprise for Princess | From Zayn", "description": "An interactive love letter with a hand-drawn cat, living weather, seasonal scenery and a few sweet surprises. Made for her, from Zayn.", "url": "https://fabiconcept.github.io/i-love-my-babe/", "inLanguage": "en", "image": "https://fabiconcept.github.io/i-love-my-babe/og-image.jpg"}</script>
+ <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600&family=Caveat:wght@600&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+ <style>
+ :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--a:#ffc4d6;--b:#d9416f;--card:#fff8f3;--ink:#4d0720;--cherry:#b80f45;--soft:#85485c;--gold:#c99a5b}
+@@ -169,7 +189,22 @@ main{padding-bottom:150px}
+ </main>
+ <canvas id="cat" role="img" aria-label="A hand-drawn 3D wireframe cat in a winter hat and scarf. Drag to turn, stroke the lines to bend them, tap to pet."></canvas>
+ <script>
+-window.ENV={};if(location.hash==='#preview')document.documentElement.classList.add('preview');
++window.ENV={};
++window.TILT={x:0,y:0};
++(()=>{let base=null,lastShake=0,asked=false;
++const clamp=v=>Math.max(-1,Math.min(1,v));
++function listen(){
++addEventListener('deviceorientation',e=>{if(e.gamma==null||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
++const turn=screen.orientation?.angle||0,x=turn===90?e.beta:turn===270?-e.beta:e.gamma,y=turn===90?-e.gamma:turn===270?e.gamma:e.beta;
++if(!base)base=[x,y];
++// however she holds the phone slowly becomes "level"
++base[0]+=(x-base[0])*.0008;base[1]+=(y-base[1])*.0008;
++TILT.x+=(clamp((x-base[0])/18)-TILT.x)*.12;TILT.y+=(clamp((y-base[1])/18)-TILT.y)*.12});
++addEventListener('devicemotion',e=>{const a=e.acceleration;if(a&&Math.hypot(a.x,a.y,a.z)>16&&Date.now()-lastShake>1500){lastShake=Date.now();dispatchEvent(new Event('phoneshake'))}})}
++(function sway(){requestAnimationFrame(sway);const m=document.querySelector('main');if(m)m.style.translate=`${(TILT.x*10).toFixed(1)}px ${(TILT.y*6).toFixed(1)}px`})();
++// iPhones only allow this after a tap, so ask on the first one
++addEventListener('click',()=>{if(asked)return;asked=true;const ask=[window.DeviceOrientationEvent,window.DeviceMotionEvent].map(E=>E?.requestPermission?.()).filter(Boolean);
++if(!ask.length)listen();else Promise.all(ask).then(r=>{if(r.every(v=>v==='granted'))listen()}).catch(()=>{asked=false})},true)})();if(location.hash==='#preview')document.documentElement.classList.add('preview');
+ (()=>{
+ const TIMES=['early morning','morning','noon','afternoon','evening','night','midnight'],SEASONS=['spring','summer','autumn','winter'];
+ const WX={spring:['clear','breeze','rain','fog'],summer:['clear','clear','rain','storm'],autumn:['breeze','rain','fog','clear'],winter:['snow','snow','clear','fog']};
+@@ -253,6 +288,7 @@ app.season('winter')      ${OPT.season.join(' | ')}
+ app.weather('snow')       ${OPT.weather.join(' | ')}  (snow needs winter: it is switched for you)
+ app.date('2026-12-17')    preview any day, e.g. her birthday
+ app.sound(false)          true or false
++app.tilt(1,0)             fake a tilt on a laptop (-1 to 1); app.tilt() levels it
+ app.panel(true)           show or hide the on-screen controls
+ app.status()              what is showing now
+ app.auto()                back to the real date and time
+@@ -261,11 +297,13 @@ Type help to see this again.`,'font:700 16px sans-serif;color:#c0124b','font:13p
+ window.app={time:v=>set('time',v),season:v=>set('season',v),
+ weather:v=>{if(v==='snow')pick.season='winter';set('weather',v)},
+ date:v=>{if(v&&v!=='auto'&&isNaN(new Date(v+'T12:00')))return console.warn("Use app.date('YYYY-MM-DD')");pick.date=v==='auto'?'':v||'';update();status()},
++tilt:(x=0,y=0)=>{TILT.x=Math.max(-1,Math.min(1,x));TILT.y=Math.max(-1,Math.min(1,y))},
+ sound:on=>{const b=document.getElementById('hush');if(b&&(b.textContent==='sound on')!==!!on)b.click()},
+ panel:on=>{document.documentElement.classList.toggle('preview',on!==false)},
+ status,auto:()=>{for(const k in pick)pick[k]='';update();status()},get help(){help()}};
+ Object.defineProperty(window,'help',{configurable:true,get(){help()}});
+-console.log('%cType help for the page controls','color:#c0124b;font-weight:700');
++const hello=()=>{console.clear();console.log('%cType help for the page controls','color:#c0124b;font-weight:700')};
++addEventListener('load',()=>setTimeout(hello,1500));
+ const box=document.createElement('details');box.id='sky-pick';box.innerHTML='<summary>change the sky</summary>';
+ for(const[key,list]of[['time',TIMES],['season',SEASONS],['weather',['clear','breeze','rain','storm','fog','snow']]]){
+ const s=document.createElement('select');s.setAttribute('aria-label',key);s.add(new Option('auto '+key,''));list.forEach(v=>s.add(new Option(v,v)));
+@@ -281,7 +319,7 @@ const R=(a,b)=>a+Math.random()*(b-a),h=n=>Math.abs(Math.sin(n*91.7)*43758.5)%1-.
+ const clouds=Array.from({length:5},(_,i)=>({x:i*.23,y:45+(i%3)*42,s:26+(i%2)*14,dx:0,v:0,i}));
+ function ink(c,pts,col,w=1.4,seed=1){c.strokeStyle=col;c.lineCap=c.lineJoin='round';for(let p=0;p<2;p++){c.lineWidth=p?w*.5:w;c.beginPath();pts.forEach(([x,y],i)=>{const j=seed+i*3+p*50;i?c.lineTo(x+h(j)*2,y+h(j+1)*2):c.moveTo(x+h(j)*2,y+h(j+1)*2)});c.stroke()}}
+ const oval=(x,y,rx,ry,rot=0,a0=0,a1=T,n=26)=>Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)*i/n,c=Math.cos(a)*rx,s=Math.sin(a)*ry;return[x+c*Math.cos(rot)-s*Math.sin(rot),y+c*Math.sin(rot)+s*Math.cos(rot)]});
+-function cloud(c,t,col){const x=((c.x*W+t*.006*(1+c.i%3*.4))%(W+240))-120+c.dx,s=c.s,y=c.y;c.sx=x;g.globalAlpha=.8;
++function cloud(c,t,col){const x=((c.x*W+t*.006*(1+c.i%3*.4))%(W+240))-120+c.dx+TILT.x*c.s*1.2,s=c.s,y=c.y;c.sx=x;g.globalAlpha=.8;
+ for(const[ox,oy,r]of[[-1.3,.25,.7],[-.5,-.2,1],[.5,-.35,.85],[1.3,.2,.65],[0,.3,.95]]){const px=x+ox*s,py=y+oy*s,q=r*s;
+ ink(g,oval(px,py,q,q*.82),col,1.3,c.i*31+ox*9);for(const k of[.35,.75])ink(g,oval(px,py,q*k,q*.82,t/4000),col,.6,c.i+k);ink(g,oval(px,py,q,q*.25),col,.6,c.i+r)}}
+ function orbDraw(t,moon,x,y){const r=26*(1+flare*.4),col=moon?(ENV.dark?'#e8edff':'#6f7bb0'):'#e8871a';g.globalAlpha=1;
+@@ -397,17 +435,17 @@ if(note){const x=note.cx/SC,y=note.cy/SC,r=note.sc*100/SC,p=pc.createRadialGradi
+ p.addColorStop(0,'rgba(0,0,0,1)');p.addColorStop(.45,'rgba(0,0,0,.8)');p.addColorStop(1,'rgba(0,0,0,0)');pc.globalCompositeOperation='destination-in';pc.fillStyle=p;pc.fillRect(0,0,w,h);
+ const a=ease(note.age/2500)*noteFade();mg.globalCompositeOperation='source-over';for(let n=0;n<2;n++){mg.globalAlpha=a*.8;mg.drawImage(pad,0,0)}mg.globalAlpha=1}}
+ mg.globalCompositeOperation='destination-out';mg.drawImage(hole,0,0);
+-f.globalAlpha=.8;f.drawImage(mist,0,0,w*SC,h*SC);
++f.globalAlpha=.8;f.drawImage(mist,TILT.x*30-30,0,w*SC+60,h*SC);
+ if(note){f.globalCompositeOperation='destination-out';f.globalAlpha=noteFade();f.drawImage(pen,0,0);f.globalCompositeOperation='source-over'}
+ sweep(t,k,true);f.globalAlpha=1;}
+ (function draw(t=0){
+ requestAnimationFrame(draw);const k=Math.min(3,(t-last)/16.7||1);last=t;
+-const{time,season,weather,dark}=ENV,rain=/rain|storm/.test(weather),K=kind(),wind=weather==='breeze'?1.8:weather==='storm'?2.5:.2,S=surfaces();
++const{time,season,weather,dark}=ENV,rain=/rain|storm/.test(weather),K=kind(),wind=(weather==='breeze'?1.8:weather==='storm'?2.5:.2)+TILT.x*1.5,S=surfaces();
+ g.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
+ if(dark){g.strokeStyle='#fff';for(let i=0;i<45;i++){const x=(h(i)+.5)*W,y=(h(i+99)+.5)*H*.6,r=2+Math.sin(t/500+i);ink(g,[[x-r,y],[x+r,y]],'#fff',.8,i);ink(g,[[x,y-r],[x,y+r]],'#fff',.8,i)}}
+ const hour={'early morning':.08,morning:.25,noon:.5,afternoon:.72,evening:.9,night:.3,midnight:.55}[time];
+ orb=[W*(.1+.8*hour),62+Math.abs(hour-.5)*H*.2];flare*=.97;
+-if(!/fog|storm/.test(weather))orbDraw(t,time==='night'||time==='midnight',...orb);
++if(!/fog|storm/.test(weather))orb[0]+=TILT.x*16;orb[1]+=TILT.y*10;orbDraw(t,time==='night'||time==='midnight',...orb);
+ const n=weather==='clear'?2:weather==='breeze'?3:5;
+ for(const c of clouds.slice(0,n)){c.v+=-c.dx*.004;c.v*=.95;c.dx+=c.v*k;cloud(c,t,dark?'#b9b2e8':rain?'#4d5a78':'#5f7fb5')}
+ // falling things
+@@ -415,7 +453,7 @@ const want=!K?0:K==='drop'?(weather==='storm'?150:90):K.startsWith('fly')?14:wea
+ bits=bits.filter(p=>p.k===K);while(bits.length<(calm?want/3:want))bits.push(spawn(K));
+ f.globalAlpha=1;
+ for(const p of bits){
+-if(K==='drop'){const y0=p.y;p.y+=(7+p.s*4)*k;p.x+=wind*k;
++if(K==='drop'){const y0=p.y;p.y+=(7+p.s*4)*k;p.x=(p.x+(wind+TILT.x*5)*k+W)%W;
+ const hit=S.find(s=>p.x>s.r.left&&p.x<s.r.right&&y0<=s.y&&p.y>=s.y);
+ if(hit||p.y>H-12){const y=hit?hit.y:p.y;for(let i=0;i<3;i++)fx.push({x:p.x,y,vx:R(-1.5,1.5),vy:R(-2.5,-1),life:18});
+ if(hit&&Math.random()<.25)fx.push({x:p.x<hit.r.left+hit.r.width/2?hit.r.left+R(2,14):hit.r.right-R(2,14),y:hit.r.bottom-6,vx:0,vy:0,life:90,drip:40});
+@@ -423,7 +461,7 @@ else if(!hit)fx.push({x:p.x,y:H-R(3,25),ring:1,life:30});Object.assign(p,spawn(K
+ ink(f,[[p.x,p.y],[p.x-wind,p.y-9-p.s*4]],dark?'#a9c4ff':'#4a78b8',1.2,p.c)}
+ else if(K.startsWith('fly')){const near=Math.hypot(mx-p.x,my-p.y)<130,perch=!near&&S[p.c+1];
+ const tx=near?mx:perch?perch.r.left+perch.r.width*(p.s-.75)*1.8:p.x,ty=near?my:perch?perch.y-5:p.y<0?H*.5:p.y;
+-p.vx=(p.vx+(tx-p.x)*.0006+R(-.12,.12))*.95;p.vy=(p.vy+(ty-p.y)*.0006+R(-.12,.12))*.95;p.x+=p.vx*k;p.y+=p.vy*k;
++p.vx=(p.vx+(tx-p.x)*.0006+R(-.12,.12))*.95;p.vy=(p.vy+(ty-p.y)*.0006+R(-.12,.12))*.95;p.x+=(p.vx+TILT.x*2)*k;p.y+=p.vy*k;
+ const flap=Math.abs(Math.sin(t/60+p.a));
+ if(K==='fly'){f.globalAlpha=.25+.2*Math.sin(t/300+p.a);f.fillStyle='#f6ff8a';f.beginPath();f.arc(p.x,p.y,11,0,T);f.fill();f.globalAlpha=1;ink(f,oval(p.x,p.y,3,3),'#f6ff8a',2,p.c)}
+ else{for(const m of[-1,1]){const w=oval(p.x+m*6*flap,p.y-3,6*flap+1,6,m*.5);f.fillStyle=['#ffb02e','#ff6f9c','#7fc6ff'][p.c];f.beginPath();w.forEach(q=>f.lineTo(...q));f.fill();ink(f,w,'#4d0720',.9,p.c)}ink(f,[[p.x,p.y-6],[p.x,p.y+4]],'#4d0720',2,1)}}
+@@ -431,11 +469,11 @@ else{const speed=Math.hypot(vx,vy);
+ if(Math.hypot(mx-p.x,my-p.y)<30&&speed>1){p.rest=null;p.vx=vx*.2+R(-1,1);p.vy=vy*.15-R(1,3)}
+ if(p.rest){const s=S.find(s=>s.el===p.rest);
+ if(!s||weather==='breeze'&&Math.random()<.006||K==='petal'&&Math.random()<.002){p.rest=null;p.vy=-1}
+-else{p.x=s.r.left+p.off*s.r.width;p.y=s.y-3;if(weather==='breeze')p.a+=Math.sin(t/150+p.c)*.03}}
+-if(!p.rest){const y0=p.y;p.vy+=((K==='petal'?.6:1.1)-p.vy)*.03*k;p.vx+=(wind*.6+Math.sin(t/500+p.a)*.8-p.vx)*.02*k;p.x+=p.vx*k;p.y+=p.vy*k;p.a+=p.vx*.04*k;
++else{if(Math.abs(TILT.x)>.15)p.off+=TILT.x*.006*k;if(p.off<0||p.off>1)p.rest=null;p.x=s.r.left+p.off*s.r.width;p.y=s.y-3;if(weather==='breeze')p.a+=Math.sin(t/150+p.c)*.03}}
++if(!p.rest){const y0=p.y;p.vy+=((K==='petal'?.6:1.1)-p.vy)*.03*k;p.vx+=(wind*.6+Math.sin(t/500+p.a)*.8-p.vx)*.02*k;p.x+=(p.vx+TILT.x*3.5)*k;p.a+=TILT.x*.05*k;p.y+=p.vy*k;p.a+=p.vx*.04*k;
+ const s=p.vy>0&&S.find(s=>p.x>s.r.left+6&&p.x<s.r.right-6&&y0<=s.y&&p.y>=s.y);
+ if(s&&Math.random()<.6){p.rest=s.el;p.off=(p.x-s.r.left)/s.r.width;p.a=R(-.25,.25)}
+-if(p.y>H+10||p.x>W+20)Object.assign(p,spawn(K),{y:R(-60,0)})}
++p.x=((p.x+20)%(W+40)+W+40)%(W+40)-20;if(p.y>H+10)Object.assign(p,spawn(K),{y:R(-60,0)})}
+ leafShape(p,K==='leaf'?['#e8761a','#c43d1b','#e8a126'][p.c]:['#ffb7cc','#fff','#ff8fb0'][p.c])}}
+ fx=fx.slice(-300).filter(p=>{p.life-=k;const col=dark?'#a9c4ff':'#4a78b8';
+ if(p.ring){ink(f,oval(p.x,p.y,(30-p.life)*.7,(30-p.life)*.22),col,1,3)}
+@@ -571,7 +609,7 @@ if(Math.hypot(e.clientX-lx,e.clientY-ly)>40){lx=e.clientX;ly=e.clientY;bits.push
+ (function draw(t){
+ c.clearRect(0,0,W,H);c.fillStyle='#ffffffcc';
+ c.strokeStyle='#fff';c.lineCap='round';
+-for(const f of(ENV.snow?flakes:[])){f.y+=f.v;f.x+=Math.sin((t||0)/900+f.r*9)*.4;if(f.y>H+15){f.y=-15;f.x=Math.random()*W}c.save();c.translate(f.x,f.y);c.rotate((t||0)/3000*f.v);c.scale(f.r,f.r);c.lineWidth=1.7/f.r;c.stroke(flake);c.restore()}
++for(const f of(ENV.snow?flakes:[])){f.x=(f.x+TILT.x*3+innerWidth)%innerWidth;f.y+=f.v;f.x+=Math.sin((t||0)/900+f.r*9)*.4;if(f.y>H+15){f.y=-15;f.x=Math.random()*W}c.save();c.translate(f.x,f.y);c.rotate((t||0)/3000*f.v);c.scale(f.r,f.r);c.lineWidth=1.7/f.r;c.stroke(flake);c.restore()}
+ bits=bits.filter(b=>b.life-->0);
+ for(const b of bits){b.x+=b.vx;b.y+=b.vy;if(!b.still){b.vy+=.22;b.vx*=.98;b.a+=.05}
+ c.save();c.translate(b.x,b.y);c.rotate(b.a);c.scale(b.s,b.s);c.globalAlpha=Math.min(1,b.life/30);c.fillStyle=shapes[b.k][1];c.fill(shapes[b.k][0]);c.restore()}
+@@ -632,8 +670,8 @@ const w=cat.clientWidth;if(!w)return;
+ const d=Math.min(2,devicePixelRatio||1),W=Math.round(w*d);
+ if(cat.width!==W)cat.width=cat.height=W;
+ g.setTransform(W/240,0,0,W/240,W/2,W/2);g.clearRect(-120,-120,240,240);
+-if(!drag){yaw+=spinY;pitch+=spinP;spinY*=.93;spinP*=.9;pitch+=(hover*.18-pitch)*.04;yaw+=hx*.0025;
+-if(Math.abs(spinY)<.004){const home=Math.round(yaw/T)*T+hx*.3;yaw+=(home-yaw)*.04}}
++if(!drag){yaw+=spinY;pitch+=spinP;spinY*=.93;spinP*=.9;pitch+=(hover*.18+TILT.y*.12-pitch)*.04;yaw+=hx*.0025;
++if(Math.abs(spinY)<.004){const home=Math.round(yaw/T)*T+hx*.3+TILT.x*.28;yaw+=(home-yaw)*.04}}
+ pitch=Math.max(-.16,Math.min(.16,pitch));yaw=Math.max(-.45,Math.min(.45,yaw));
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const css=getComputedStyle(document.body),col=[css.getPropertyValue('--ink').trim(),css.getPropertyValue('--cherry').trim(),'#ff7aa2','#3b9fe0'];
+@@ -720,7 +758,7 @@ for(const b of balls){const y0=b.y;b.r=radius(b);
+ let p=b.host&&piles.get(b.host);
+ if(p&&(b.x<p.x-2||b.x>p.x+p.w+2)){b.host=p=null;b.vy=0}
+ if(!p)b.host=null;
+-b.x+=b.vx*k;b.rot+=b.vx*k/b.r;
++b.vx+=TILT.x*.05*k;b.x+=b.vx*k;b.rot+=b.vx*k/b.r;
+ if(b.x<b.r||b.x>W-b.r){b.x=Math.max(b.r,Math.min(W-b.r,b.x));b.vx*=-.4}
+ if(p){const i=Math.max(0,Math.min(p.h.length-1,Math.floor((b.x-p.x)/p.step)));
+ if(Math.abs(b.vx)>.15){const t=p.h[i]*.6;p.h[i]-=t;b.a+=t*p.step;b.still=0}
+@@ -750,6 +788,7 @@ addEventListener('pointerdown',e=>{ptr={x:e.clientX,y:e.clientY};for(const b of
+ addEventListener('pointermove',e=>{if(e.pointerType!=='touch')swipe(e.clientX,e.clientY)});
+ addEventListener('touchmove',e=>swipe(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+ addEventListener('touchend',()=>ptr=null);
++addEventListener('phoneshake',()=>{for(const p of piles.values())dump(p,rand(-2,2),-1.5);for(const b of balls)shatter(b)});
+ function surfaces(){
+ for(const p of piles.values())p.seen=false;
+ const gp=pile('ground',0,W,H+2,Math.min(30,H*.05),-1);
+@@ -766,16 +805,16 @@ return false}
+ function draw(t){
+ requestAnimationFrame(draw);
+ const k=Math.min(3,(t-last)/16.7||1);last=t;
+-const gp=surfaces(),wind=Math.sin(t/4100)*.35+Math.sin(t/1700)*.15;
++const gp=surfaces(),wind=Math.sin(t/4100)*.35+Math.sin(t/1700)*.15+TILT.x*.9;
+ g.clearRect(0,0,W,H);
+ g.shadowColor='#5b6f9a66';g.shadowBlur=4;g.shadowOffsetY=1;g.fillStyle='#fff';
+-for(const f of flakes){if(!ENV.snow&&f.y<0)continue;const y0=f.y;f.y+=f.v*k;f.x+=(wind*f.z+Math.sin(t/800+f.p)*.35)*k;
++for(const f of flakes){if(!ENV.snow&&f.y<0)continue;const y0=f.y;f.y+=f.v*k;f.x+=(wind*f.z+TILT.x*3*(.4+f.z)+Math.sin(t/800+f.p)*.35)*k;
+ if(f.x<-5)f.x=W+5;if(f.x>W+5)f.x=-5;
+ if((f.z>.35&&land(f.x,y0,f.y,14+f.r*f.r*4,.6))||f.y>H+5){Object.assign(f,flake(ENV.snow?-8:-rand(8,H)));continue}
+ g.globalAlpha=.55+f.z*.4;g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}
+ g.globalAlpha=1;
+ g.beginPath();
+-lumps=lumps.filter(l=>{const y0=l.y;l.vy=(l.vy+.13*k)*Math.pow(.975,k);l.vx*=Math.pow(.95,k);l.x+=(l.vx+wind*.5+Math.sin(t/130+l.p)*.25)*k;l.y+=l.vy*k;
++lumps=lumps.filter(l=>{const y0=l.y;l.vy=(l.vy+.13*k)*Math.pow(.975,k);l.vx*=Math.pow(.95,k);l.x+=(l.vx+wind*.5+TILT.x*2+Math.sin(t/130+l.p)*.25)*k;l.y+=l.vy*k;
+ if(l.vy>0&&land(l.x,y0,l.y,l.a,.7))return false;
+ if(l.y>H){deposit(gp,l.x,l.a);return false}
+ g.moveTo(l.x+l.r,l.y);g.arc(l.x,l.y,l.r,0,7);return true});
+@@ -787,6 +826,9 @@ const want=Math.min(1,p.h.reduce((a,b)=>a+b,0)/p.h.length/11),had=p.load||0;
+ p.vel=((p.vel||0)+(want-had)*.09*k)*Math.pow(.82,k);p.load=had+p.vel*k;
+ el.style.translate=`0 ${(p.load*5).toFixed(2)}px`;el.style.scale=`${1+p.load*.035} ${1-p.load*.09}`;
+ el.classList.toggle('frosted',want>.3)}
++if(el!=='ground'&&Math.abs(TILT.x)>.15){const a=p.h,d=TILT.x>0?1:-1,q=Math.min(.2,Math.abs(TILT.x)*.14*k),end=d>0?a.length-1:0;
++if(a[end]>1){const out=a[end]*q;a[end]-=out;lump(p.x+(d>0?p.w:0),floor(p,end)-a[end],d*.5,0,out*p.step)}
++for(let i=end-d;i>=0&&i<a.length;i-=d){const v=a[i]*q;a[i]-=v;a[i+d]+=v}}
+ settle(p);const h=p.h,n=h.length;
+ let i=0;while(i<n){if(h[i]<.4){i++;continue}let j=i;while(j<n&&h[j]>=.4)j++;
+ const top=[];for(let m=i;m<j;m++)top.push([p.x+(m+.5)*p.step,floor(p,m)-(h[Math.max(i,m-1)]+2*h[m]+h[Math.min(j-1,m+1)])/4]);
+@@ -832,7 +874,7 @@ for(let x=0;x<=W+12;x+=12)g.lineTo(x,edge(x));
+ for(let x=W+12;x>=0;x-=12)g.lineTo(x,edge(x)+5+row.k*4+Math.sin(x/31)*2);g.fill();
+ for(const f of row.flora){const x=f.x-off,d=x-mx;
+ if(Math.abs(d)<18&&Math.abs(my-f.y+9*f.k)<20)f.bv+=(d<0?-1:1)*.35*dt;
+-f.bv-=f.bend*.08*dt;f.bv*=Math.pow(.86,dt);f.bend+=f.bv*dt;
++f.bv+=(TILT.x*.35-f.bend*.08)*dt;f.bv*=Math.pow(.86,dt);f.bend+=f.bv*dt;
+ const k=f.k,lean=f.bend+(calm?0:Math.sin(t/700+x/60)*1.4),leaf=dark?'#8fd6b0':'#2f7d55';
+ g.globalAlpha=.45+row.z*.55;
+ const blade=(dx,h,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x+dx*.3,f.y);g.quadraticCurveTo(x+dx*.6,f.y-h*.7,x+dx+lean*k,f.y-h);g.stroke()};
+@@ -847,12 +889,12 @@ else{for(let i=0;i<5;i++){const a=i*T/5-1.57;oval(hx+Math.cos(a)*4.4*k,hy+Math.s
+ function draw(t){
+ requestAnimationFrame(draw);const k=Math.min(3,(t-last)/16.7||1);last=t;
+ const dark=getComputedStyle(document.body).getPropertyValue('--ink').trim().startsWith('#ff');
+-look+=((mx<-900?0:(mx-W/2)/W)-look)*.04*k;
++look+=((mx<-900?0:(mx-W/2)/W)+TILT.x*.45-look)*.04*k;
+ g.clearRect(0,0,W,H);g.lineCap=g.lineJoin='round';
+ let row=0;
+ for(const o of items){
+ while(row<rows.length&&o.z>=rows[row].z)meadow(rows[row++],t,dark,k);
+-o.v*=Math.pow(.96,k);o.a+=((calm?0:.002*o.z)+o.v)*k;o.bv+=(-o.bend*.07)*k;o.bv*=Math.pow(.9,k);o.bend+=o.bv*k;
++o.v*=Math.pow(.96,k);o.a+=((calm?0:.002*o.z)+o.v)*k;o.bv+=(-o.bend*.07+TILT.x*.006)*k;o.bv*=Math.pow(.9,k);o.bend+=o.bv*k;
+ o.shown=o.x-look*o.z*46;
+ const s=o.s,sway=calm?0:Math.sin(t/900+o.id)*.012;
+ const P=(r,a,h)=>{const u=h/s,c=Math.cos(a+o.a),n=Math.sin(a+o.a);return[o.shown+r*c+(o.bend+sway)*u*u*s,o.y+(o.hop||0)-h+r*n*.28]};
