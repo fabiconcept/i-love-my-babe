@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐱%3C/text%3E%3C/svg%3E">
-<title>A Little Surprise for Princess | From Zayn</title>
-<meta name="description" content="An interactive love letter with a hand-drawn cat, living weather, seasonal scenery and a few sweet surprises. Made for her, from Zayn.">
+<title>Princess, come see something 👀 | Zayn</title>
+<meta name="description" content="I made you something. There's a cat, a little drama, and one button that won't sit still. Come see 💕 Zayn">
+<meta name="author" content="Zayn">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://fabiconcept.github.io/i-love-my-babe/">
 <meta name="theme-color" content="#c0124b">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="For Princess">
-<meta property="og:title" content="A Little Surprise for Princess | From Zayn">
-<meta property="og:description" content="An interactive love letter with a hand-drawn cat, living weather, seasonal scenery and a few sweet surprises. Made for her, from Zayn.">
+<meta property="og:site_name" content="From Zayn, for Princess">
+<meta property="og:title" content="Princess, come see something 👀 | Zayn">
+<meta property="og:description" content="I made you something. There's a cat, a little drama, and one button that won't sit still. Come see 💕 Zayn">
 <meta property="og:url" content="https://fabiconcept.github.io/i-love-my-babe/">
 <meta property="og:locale" content="en_NG">
 <meta property="og:image" content="https://fabiconcept.github.io/i-love-my-babe/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A sketched cat holding a camera beside the words A little surprise for Princess, From Zayn">
+<meta property="og:image:alt" content="My cat doodle, holding your camera and winking at you">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="A Little Surprise for Princess | From Zayn">
-<meta name="twitter:description" content="An interactive love letter with a hand-drawn cat, living weather, seasonal scenery and a few sweet surprises. Made for her, from Zayn.">
+<meta name="twitter:title" content="Princess, come see something 👀 | Zayn">
+<meta name="twitter:description" content="I made you something. There's a cat, a little drama, and one button that won't sit still. Come see 💕 Zayn">
 <meta name="twitter:image" content="https://fabiconcept.github.io/i-love-my-babe/og-image.jpg">
-<meta name="twitter:image:alt" content="A sketched cat holding a camera beside the words A little surprise for Princess, From Zayn">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "A Little Surprise for Princess | From Zayn", "description": "An interactive love letter with a hand-drawn cat, living weather, seasonal scenery and a few sweet surprises. Made for her, from Zayn.", "url": "https://fabiconcept.github.io/i-love-my-babe/", "inLanguage": "en", "image": "https://fabiconcept.github.io/i-love-my-babe/og-image.jpg"}</script>
+<meta name="twitter:image:alt" content="My cat doodle, holding your camera and winking at you">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Princess, come see something 👀 | Zayn", "description": "I made you something. There's a cat, a little drama, and one button that won't sit still. Come see 💕 Zayn", "url": "https://fabiconcept.github.io/i-love-my-babe/", "inLanguage": "en", "author": {"@type": "Person", "name": "Zayn"}, "image": "https://fabiconcept.github.io/i-love-my-babe/og-image.jpg"}</script>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600&family=Caveat:wght@600&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--a:#ffc4d6;--b:#d9416f;--card:#fff8f3;--ink:#4d0720;--cherry:#b80f45;--soft:#85485c;--gold:#c99a5b}
@@ -564,7 +565,7 @@ if(e)e.preventDefault();
 if(tries>=60||Date.now()-last<250)return;
 last=Date.now();
 if(!no.classList.contains('run')){const r=no.getBoundingClientRect();document.body.append(no);no.classList.add('run');no.style.left=r.left+'px';no.style.top=r.top+'px';void no.offsetWidth}
-msg.textContent=lines[tries%lines.length];no.textContent=labels[tries%labels.length];tries++;
+msg.textContent=lines[tries%lines.length];no.textContent='No';tries++;
 $('#bar').style.width=tries/.6+'%';$('#count').textContent='No escapes: '+tries;
 yes.style.fontSize=Math.min(1.05+tries*.25,Math.max(2,innerWidth/130))+'rem';
 cat.classList.add('cry');mood(tries);move('shake');cat_say(tries>40?'yowl':['mew','mew','chirp','yowl'][tries%4]);
@@ -573,10 +574,10 @@ let x,t,i=0;
 do{x=12+Math.random()*(innerWidth-w-24);t=60+Math.random()*(innerHeight-h-130)}
 while(++i<80&&x<y.right+20&&x+w>y.left-20&&t<y.bottom+20&&t+h>y.top-20);
 no.style.left=x+'px';no.style.top=t+'px';
-if(tries===60){no.innerHTML=icon('heart')+'Oya, YES';no.className='yes run';msg.textContent='Sixty No! Even the button don tire. Oya, collect your Yes.'}}
+if(tries===60){msg.textContent='Sixty times! The button looks a bit suspicious now.';window.undercover?.()}}
 no.addEventListener('pointerenter',flee);
 no.addEventListener('pointerdown',flee);
-no.addEventListener('click',e=>{if(tries>=60){if(Date.now()-last>400)win()}else flee(e)});
+no.addEventListener('click',e=>{if(tries>=60){window.undercover?.()}else flee(e)});
 function win(){no.remove();show(3);cat.classList.remove('cry');mood(0);cat.classList.add('love');hop();
 cat_say('happy');burst(150);setTimeout(()=>burst(90),700)}
 function perk(){if(!$('#s2').classList.contains('on'))return;if(ac)cat_say('trill');
@@ -944,6 +945,125 @@ while(row<rows.length)meadow(rows[row++],t,dark,k);
 g.globalAlpha=1;g.fillStyle={winter:'#eef4ff',spring:'#ffb7cc',summer:'#7cc466',autumn:'#d9641f'}[ENV.season];g.strokeStyle='#a9c4e6';
 puffs=puffs.filter(p=>{p.vy+=.12*k;p.x+=p.vx*k;p.y+=p.vy*k;g.beginPath();g.arc(p.x,p.y,p.r,0,T);g.fill();g.lineWidth=.6;g.stroke();return(p.life-=k)>0})}
 requestAnimationFrame(draw)})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<style>
+.pola{position:relative;width:min(290px,80vw);margin:10px auto;padding:12px 12px 14px;background:#fffdf8;color:#4d0720;border:2px solid #4d0720;border-radius:6px 9px 5px 11px/10px 5px 9px 6px;box-shadow:3px 4px 0 #4d072040;rotate:-2deg}
+.pola::before{content:'';position:absolute;top:-11px;left:36%;width:80px;height:22px;background:#f5d9a8b0;rotate:3deg}
+.pola .shot{position:relative;height:150px;display:grid;place-content:center;padding:8px;background:#ffdbe6;border:1.5px solid #4d0720;font:600 2rem/1.05 Caveat,cursive;text-align:center}
+.pola canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;touch-action:none;transition:opacity .8s}
+.pola p{margin:8px 0 0;font:600 1.15rem Caveat,cursive;text-shadow:none}
+#s2.developing .row{visibility:hidden}
+.film{display:flex;gap:6px;overflow-x:auto;margin:16px auto;padding:14px 10px;max-width:100%;background:repeating-linear-gradient(90deg,#fff8 0 7px,transparent 7px 17px) top 4px left/100% 6px repeat-x,repeating-linear-gradient(90deg,#fff8 0 7px,transparent 7px 17px) bottom 4px left/100% 6px repeat-x,#3a0a1c;border-radius:5px 8px 4px 9px;rotate:1deg}
+.film figure{flex:0 0 112px;margin:0;padding:5px;background:#fff3ea;color:#4d0720;border-radius:3px 6px 4px 5px;font:600 .95rem/1.05 Caveat,cursive;text-align:center}
+.film svg{width:100%;height:56px;fill:none;stroke:#9c0a39;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trickfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20;overflow:visible}
+#no[data-trick]{position:relative}
+#no.run[data-trick]{position:fixed}
+</style>
+<script>
+(()=>{
+const NOTES=['You said yes. I’m still smiling.','My favourite shot is still you.','Picked me again? Good taste.','This one goes in the keepers.','Golden hour has nothing on you.','Roll the camera. She stayed.','Another one for our film.'];
+const ART=['M60 46C30 28 36 8 50 10q8 2 10 10q2-9 11-10c15-1 19 19-11 36z','M38 48V14l12 10q10-3 20 0l12-10v34q-22 8-44 0M50 33v1M70 33v1M56 40q4 4 8 0','M28 20h18l6-8h16l6 8h18v32H28zM60 24a12 12 0 1 0 .1 0M82 27h2','M60 28a9 9 0 1 0 .1 0M60 6v10M60 46v10M35 31h10M75 31h10M43 14l7 7M70 41l7 7M77 14l-7 7M50 41l-7 7'];
+const read=()=>{try{return JSON.parse(localStorage.getItem('film'))||[]}catch(e){return[]}};
+let film=read();
+const save=()=>{try{localStorage.setItem('film',JSON.stringify(film))}catch(e){}};
+const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const s2=$('#s2'),h1=s2.querySelector('h1'),kick=s2.querySelector('.kicker'),NS='http://www.w3.org/2000/svg';
+const wob=(n=1.6)=>(Math.random()-.5)*n*2;
+function strip(){$('#s3 .film')?.remove();const d=document.createElement('div');d.className='film';
+film.forEach((f,i)=>{const fig=document.createElement('figure');fig.innerHTML=`<svg viewBox="0 0 120 62"><path d="${ART[i%ART.length]}"/><path d="${ART[i%ART.length]}" transform="translate(1.4 -.8) rotate(.8 60 30)" opacity=".4"/></svg><figcaption></figcaption>`;fig.lastChild.textContent=`${f.n} · ${f.d}`;d.append(fig)});
+$('#s3').append(d);setTimeout(()=>d.scrollLeft=d.scrollWidth,100)}
+function develop(){
+h1.hidden=true;s2.querySelector('.pola')?.remove();s2.classList.add('developing');
+const box=document.createElement('div');box.className='pola';box.innerHTML='<div class="shot">Will you still be<br>my girlfriend?<canvas></canvas></div><p>rub or shake to develop</p>';h1.after(box);
+const c=box.querySelector('canvas'),g=c.getContext('2d');c.width=270;c.height=170;
+g.fillStyle='#4a2c2a';g.fillRect(0,0,270,170);for(let i=0;i<900;i++){g.fillStyle=`rgba(${Math.random()<.5?'120,80,60':'30,15,20'},.35)`;g.beginPath();g.arc(Math.random()*270,Math.random()*170,Math.random()*5,0,7);g.fill()}
+let level=0,last,done=false;const t0=Date.now();
+function advance(v){if(done)return;level+=v;c.style.opacity=Math.max(.15,1-level*.7);if(level>=1){done=true;c.style.opacity=0;c.style.pointerEvents='none';clearInterval(timer);s2.classList.remove('developing');box.querySelector('p').textContent='developed. your answer?';cat_say('trill')}}
+c.onpointermove=c.onpointerdown=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*270/r.width,y=(e.clientY-r.top)*170/r.height;
+g.globalCompositeOperation='destination-out';g.lineCap='round';g.lineWidth=34;g.strokeStyle='rgba(0,0,0,.45)';g.beginPath();g.moveTo(...(last||[x,y]));g.lineTo(x+wob(4),y+wob(4)+.1);g.stroke();last=[x,y];advance(.012)};
+c.onpointerleave=c.onpointerup=()=>last=null;
+const shake=()=>advance(.45);addEventListener('phoneshake',shake);
+const timer=setInterval(()=>{advance(.025);if(done)removeEventListener('phoneshake',shake)},300)}
+function again(){const n=Math.max(2,Math.round((Date.now()-(film[0]?.t||Date.now()))/864e5)+1);
+show(2);kick.textContent=`day ${n}, still asking`;msg.textContent=`${film.length||1} yes${film.length>1?'es':''} on the roll so far.`;develop()}
+const open=$('#open').onclick;$('#open').onclick=e=>{if(!film.length)return open(e);meow();again()};
+const win0=win;win=function(){clearTrick();if(!film.length||film.at(-1).d!==today()){film.push({d:today(),t:Date.now(),n:NOTES[film.length%NOTES.length]});film=film.slice(-60);save()}win0();strip()};
+yes.onclick=()=>win();
+// what No does besides running
+let timers=[],lastTrick='';
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function clearTrick(){timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.trickfx').forEach(e=>e.remove());if(no.dataset.trick){delete no.dataset.trick;no.style.visibility='';no.classList.remove('yes');no.classList.add('no');no.textContent='No'}}
+const sketch=(svg,d,w=2.5,col='#4d0720',fill='none')=>{const p=document.createElementNS(NS,'path');for(const[k,v]of Object.entries({d,fill,stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'}))p.setAttribute(k,v);svg.append(p);return p};
+const layer=()=>{const s=document.createElementNS(NS,'svg');s.setAttribute('class','trickfx');document.body.append(s);return s};
+const writeOn=(p,ms,delay=0)=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.animate([{strokeDashoffset:l},{strokeDashoffset:0}],{duration:ms,delay,fill:'both',easing:'ease-in-out'})};
+function disguise(){clearTrick();msg.textContent='It pulled itself together.'}
+window.undercover=()=>{if(!no.dataset.trick&&window.Matter)shatter(null,true)};
+// real rigid bodies for the No tricks
+function world(){const M=window.Matter,cv=document.createElement('canvas'),g=cv.getContext('2d'),d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;
+cv.className='trickfx';cv.width=W*d;cv.height=H*d;document.body.append(cv);
+const engine=M.Engine.create({positionIterations:10,velocityIterations:8});engine.gravity.y=1.25;
+const wall=(x,y,w,h)=>M.Bodies.rectangle(x,y,w,h,{isStatic:true,friction:.8});
+const yr=yes.getBoundingClientRect();
+M.Composite.add(engine.world,[wall(W/2,H+50,W*3,100),wall(-50,0,100,H*4),wall(W+50,0,100,H*4),wall(yr.left+yr.width/2,yr.top+yr.height/2,yr.width,yr.height)]);
+let last,acc=0,px,py;
+const self={M,cv,g,engine,W,H,bodies:[],add(b){self.bodies.push(b);M.Composite.add(engine.world,b)},
+run(paint){const loop=t=>{if(!cv.isConnected){removeEventListener('pointermove',push);return}
+acc+=Math.min(50,t-(last??t));last=t;while(acc>=1000/120){engine.gravity.x=window.TILT?TILT.x*.8:0;M.Engine.update(engine,1000/120);acc-=1000/120}
+g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);paint(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}};
+// swipe through the pieces to knock them about
+const push=e=>{const vx=e.clientX-(px??e.clientX),vy=e.clientY-(py??e.clientY);px=e.clientX;py=e.clientY;
+for(const b of self.bodies)if(!b.isStatic&&Math.hypot(b.position.x-px,b.position.y-py)<30)M.Body.setVelocity(b,{x:b.velocity.x+vx*.25,y:b.velocity.y+vy*.25-1})};
+addEventListener('pointermove',push);return self}
+function inkLine(g,pts,w,col,seed){g.strokeStyle=col;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();pts.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x+Math.sin(seed+i*7.3)*.9,y+Math.cos(seed+i*5.1)*.9));g.stroke()}
+// Voronoi fracture: many small shards near the hit, bigger ones further out
+function fracture(w,h,ix,iy){const seeds=[];for(let i=0;i<18;i++){const near=i<10,a=Math.random()*7,r=near?6+Math.random()*30:0;
+seeds.push(near?[Math.max(3,Math.min(w-3,ix+Math.cos(a)*r)),Math.max(3,Math.min(h-3,iy+Math.sin(a)*r))]:[Math.random()*w,Math.random()*h])}
+return seeds.map(([sx,sy])=>{let poly=[[0,0],[w,0],[w,h],[0,h]];
+for(const[ox,oy]of seeds){if(ox===sx&&oy===sy)continue;const nx=ox-sx,ny=oy-sy,c=(nx*(sx+ox)+ny*(sy+oy))/2,out=[];
+poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length],a=p[0]*nx+p[1]*ny-c,b=q[0]*nx+q[1]*ny-c;
+if(a<=0)out.push(p);if(a*b<0){const u=a/(a-b);out.push([p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u])}});poly=out}
+return poly}).filter(p=>p.length>2)}
+function photo(el){const r=el.getBoundingClientRect(),cs=getComputedStyle(el),c=document.createElement('canvas'),g=c.getContext('2d');c.width=r.width*2;c.height=r.height*2;g.scale(2,2);
+g.beginPath();g.roundRect(1.5,1.5,r.width-3,r.height-3,Math.min(18,parseFloat(cs.borderTopLeftRadius)||14));g.fillStyle=cs.backgroundColor==='rgba(0, 0, 0, 0)'?'#fff8f3':cs.backgroundColor;g.fill();g.strokeStyle='#6b0a2b';g.lineWidth=2.5;g.stroke();
+g.fillStyle=cs.color;g.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;g.textAlign='center';g.textBaseline='middle';g.fillText(el.textContent,r.width/2,r.height/2);return{c,r}}
+function shatter(e,open){no.dataset.trick='busy';const{c,r}=photo(no),P=world(),{M,g}=P;
+const hit=e&&e.clientX?[e.clientX-r.left,e.clientY-r.top]:[r.width*.3,r.height*.4],ix=Math.max(4,Math.min(r.width-4,hit[0])),iy=Math.max(4,Math.min(r.height-4,hit[1]));
+const cells=fracture(r.width,r.height,ix,iy).map((poly,i)=>{const home=M.Vertices.centre(poly.map(([x,y])=>({x,y})));return{poly,home,i}});
+let phase='crack',t0,from;no.style.visibility='hidden';msg.textContent=open?'Cover blown…':'Oh no. You broke the No.';
+const snap=(x,y,a,s)=>{g.save();g.translate(x,y);g.rotate(a);g.translate(-s.home.x,-s.home.y);g.beginPath();s.poly.forEach(p=>g.lineTo(...p));g.closePath();
+g.save();g.clip();g.drawImage(c,0,0,r.width,r.height);g.restore();inkLine(g,[...s.poly,s.poly[0]],1.1,'#4d0720',s.i*9);g.restore()};
+P.run(t=>{t0??=t;const age=t-t0;
+if(phase==='crack'){g.drawImage(c,r.left,r.top,r.width,r.height);const reach=age/260*Math.max(r.width,r.height);
+for(const s of cells)s.poly.forEach((p,i)=>{const q=s.poly[(i+1)%s.poly.length];if(Math.hypot((p[0]+q[0])/2-ix,(p[1]+q[1])/2-iy)<reach)inkLine(g,[[r.left+p[0],r.top+p[1]],[r.left+q[0],r.top+q[1]]],1.3,'#4d0720',s.i+i)});
+if(age>300){phase='fall';t0=t;cat_say(open?'trill':'yowl');
+if(open){no.classList.remove('no');no.classList.add('yes');no.innerHTML=icon('heart')+'Yes';no.style.visibility='';msg.textContent='There was a Yes hiding inside. Press it if you mean it.';no.dataset.trick='revealed';later(clearTrick,9000)}
+for(const s of cells){const x=r.left+s.home.x,y=r.top+s.home.y,b=M.Bodies.fromVertices(x,y,[s.poly.map(([x,y])=>({x,y}))],{restitution:.32,friction:.55,frictionAir:.008,density:.002});
+const dx=s.home.x-ix,dy=s.home.y-iy,dist=Math.hypot(dx,dy)||1,force=7*Math.exp(-dist/70)+1;
+M.Body.setVelocity(b,{x:dx/dist*force+(Math.random()-.5),y:dy/dist*force-3});M.Body.setAngularVelocity(b,(Math.random()-.5)*.35*force/4);s.b=b;P.add(b)}}}
+else if(phase==='fall'){for(const s of cells)snap(s.b.position.x,s.b.position.y,s.b.angle,s);
+if(age>3200&&!open){phase='back';t0=t;from=cells.map(s=>({x:s.b.position.x,y:s.b.position.y,a:Math.atan2(Math.sin(s.b.angle),Math.cos(s.b.angle))}));msg.textContent='Wait… it is pulling itself together.'}}
+else{let done=true;cells.forEach((s,i)=>{const u=Math.max(0,Math.min(1,(age-i*35)/900)),m=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,f=from[i];if(u<1)done=false;
+snap(f.x+(r.left+s.home.x-f.x)*m,f.y+(r.top+s.home.y-f.y)*m-Math.sin(m*Math.PI)*50,f.a*(1-m),s)});
+if(done){P.cv.remove();disguise()}}})}
+function crumple(){no.dataset.trick='busy';const{c,r}=photo(no),P=world(),{M,g}=P,x=r.left+r.width/2,y=r.top+r.height/2;
+no.style.visibility='hidden';msg.textContent='Rejected. Crumpled. Flick it around.';cat_say('mew');
+const R=24,edge=[...Array(13)].map((_,i)=>{const q=R*(.86+Math.random()*.28);return[Math.cos(i*.483)*q,Math.sin(i*.483)*q]});let t0,ball;
+P.run(t=>{t0??=t;const age=t-t0;
+if(age<350){const u=age/350,k=1-u*u*(3-2*u);g.save();g.translate(x,y);g.rotate((1-k)*1.4);g.scale(k*.7+.3,k*.6+.4);g.drawImage(c,-r.width/2,-r.height/2,r.width,r.height);g.restore();return}
+if(!ball){ball=M.Bodies.circle(x,y,R,{restitution:.68,friction:.3,frictionAir:.006});P.add(ball);M.Body.setVelocity(ball,{x:(x>P.W/2?-1:1)*7,y:-13})}
+g.save();g.translate(ball.position.x,ball.position.y);g.rotate(ball.angle);g.fillStyle='#fff8f3';g.beginPath();edge.forEach(p=>g.lineTo(...p));g.closePath();g.fill();
+inkLine(g,[...edge,edge[0]],2.2,'#4d0720',3);for(const[a,b,d]of[[1,5,9],[3,8,12],[6,11,2]])inkLine(g,[edge[a].map(v=>v*.85),edge[b].map(v=>v*.2),edge[d].map(v=>v*.8)],1.2,'#4d0720',a);g.restore();
+if(age>4200)clearTrick()})}
+function trick(e){
+if(no.dataset.trick){e.stopImmediatePropagation();if(e.type==='click'&&no.dataset.trick==='revealed')win();return}
+if(!window.Matter||tries<1||tries>=58||Math.random()>.55)return;
+e.stopImmediatePropagation();const list=[shatter,shatter,crumple].filter(f=>f.name!==lastTrick),f=list[Math.random()*list.length|0];lastTrick=f.name;
+tries++;$('#bar').style.width=tries/.6+'%';$('#count').textContent='No escapes: '+tries;mood(tries);f(e,Math.random()<.3)}
+for(const ev of['pointerenter','click'])no.addEventListener(ev,trick,true);
+if(window.app){app.again=()=>{if(!film.length)film=[{d:'preview',t:Date.now()-11*864e5,n:NOTES[0]}];again()};app.forget=()=>{film=[];save();location.reload()};app.trick=n=>({shatter,crumple})[n||'shatter']()}
+})();
 </script>
 </body>
 </html>
